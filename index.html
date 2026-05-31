@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VR Dunia — CBSE Class XI & XII Physics, Chemistry, Biology & Math Notes and Video Resources">
+<title>VR Dunia — CBSE Class XI & XII Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --transition: 0.25s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #08090d;
+  --bg2: #0f1117;
+  --surface: #13151d;
+  --surface2: #1a1d27;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e2e4ed;
+  --text2: #8b8fa8;
+  --text3: #5a5e72;
+  --accent: #5b8cff;
+  --accent-glow: rgba(91,140,255,0.15);
+  --accent2: #3de8b0;
+  --accent3: #ff6b8a;
+  --accent4: #f5c518;
+  --card-bg: #13151d;
+  --nav-bg: rgba(8,9,13,0.9);
+  --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --check-bg: rgba(61,232,176,0.12);
+}
+
+[data-theme="light"] {
+  --bg: #f4f5f8;
+  --bg2: #ecedf2;
+  --surface: #ffffff;
+  --surface2: #f0f1f6;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1a1c26;
+  --text2: #5a5e72;
+  --text3: #9295a8;
+  --accent: #3a6bff;
+  --accent-glow: rgba(58,107,255,0.1);
+  --accent2: #00b87a;
+  --accent3: #e84060;
+  --accent4: #d49900;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(244,245,248,0.92);
+  --shadow: 0 1px 4px rgba(0,0,0,0.08);
+  --check-bg: rgba(0,184,122,0.1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* GRID BG */
+[data-theme="dark"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(91,140,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,140,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  height: 58px;
+  display: flex; align-items: center;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  gap: 1rem;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo span { color: var(--accent); }
+
+.nav-mid {
+  display: flex; gap: 0.25rem;
+  margin-left: 1.5rem;
+}
+@media (max-width: 600px) { .nav-mid { display: none; } }
+
+.nav-tab {
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--text2);
+  background: none; border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.nav-tab:hover { background: var(--surface2); color: var(--text); }
+.nav-tab.active { background: var(--accent-glow); color: var(--accent); font-weight: 600; }
+
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+
+/* THEME TOGGLE */
+.theme-toggle {
+  width: 40px; height: 22px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  top: 2px; left: 2px;
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="light"] .theme-toggle::after { transform: translateX(18px); }
+.theme-label { font-size: 0.78rem; color: var(--text2); }
+@media (max-width: 480px) { .theme-label { display: none; } }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 8px; border: none;
+  cursor: pointer; transition: all 0.2s;
+  text-decoration: none; white-space: nowrap;
+  letter-spacing: 0.1px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-ghost { background: none; border: 1px solid var(--border2); color: var(--text); }
+.btn-ghost:hover { border-color: var(--text2); }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.78rem; }
+
+/* MOBILE NAV */
+.mobile-nav-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom));
+  justify-content: space-around;
+}
+@media (max-width: 600px) { .mobile-nav-bar { display: flex; } }
+.mob-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text2); font-size: 0.62rem; font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+.mob-btn .icon { font-size: 1.2rem; }
+.mob-btn.active { color: var(--accent); }
+
+/* HERO */
+.hero {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: clamp(3rem, 8vw, 5.5rem) clamp(1rem, 4vw, 2rem) clamp(2rem, 5vw, 3.5rem);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--accent);
+  border: 1px solid var(--accent-glow);
+  background: var(--accent-glow);
+  padding: 0.3rem 0.9rem; border-radius: 100px; margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -2px; margin-bottom: 1rem; color: var(--text);
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub {
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  color: var(--text2); max-width: 480px;
+  margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300;
+}
+.stats-row {
+  display: flex; justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3rem); flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700; color: var(--accent); display: block;
+}
+.stat-label { font-size: 0.75rem; color: var(--text2); letter-spacing: 0.3px; }
+
+/* CONTAINER */
+.container {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem) clamp(4rem, 10vw, 6rem);
+}
+
+/* TABS */
+.tabs {
+  display: flex; gap: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem; overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 500;
+  color: var(--text2); background: none; border: none;
+  padding: 0.65rem 1.1rem; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* SECTION HEADER */
+.sec-hdr {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;
+}
+.sec-label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent); white-space: nowrap;
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+/* SUBJECT CARDS */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem; margin-bottom: 2.5rem;
+}
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.subject-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.subject-card.physics::after { background: var(--accent); }
+.subject-card.chemistry::after { background: var(--accent2); }
+.subject-card.biology::after { background: var(--accent3); }
+.subject-card.math::after { background: var(--accent4); }
+.subject-card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: var(--shadow); }
+.s-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+.subject-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+.subject-card p { font-size: 0.77rem; color: var(--text2); line-height: 1.5; }
+.s-count {
+  display: inline-block; margin-top: 0.6rem;
+  font-size: 0.68rem; font-weight: 600;
+  background: var(--accent-glow); color: var(--accent);
+  padding: 0.15rem 0.5rem; border-radius: 4px;
+}
+
+/* SEARCH BAR */
+.search-row {
+  display: flex; gap: 0.6rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.search-wrap { flex: 1; min-width: 180px; position: relative; }
+.s-icon-pos {
+  position: absolute; left: 0.85rem; top: 50%;
+  transform: translateY(-50%); color: var(--text3); font-size: 0.85rem;
+}
+.search-input {
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border); color: var(--text);
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem;
+  border-radius: 8px; font-size: 0.875rem;
+  font-family: 'Inter', sans-serif; outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text3); }
+.form-select {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: 0.6rem 0.85rem;
+  border-radius: 8px; font-size: 0.875rem;
+  font-family: 'Inter', sans-serif; outline: none;
+  transition: border-color 0.2s; -webkit-appearance: none; cursor: pointer;
+}
+.form-select:focus { border-color: var(--accent); }
+.form-select option { background: var(--surface2); }
+
+/* NOTES TABLE */
+.notes-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.notes-hdr {
+  display: grid;
+  grid-template-columns: 1fr 110px 90px 90px 80px;
+  padding: 0.65rem 1.25rem;
+  background: var(--surface2);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--text3); border-bottom: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .notes-hdr { grid-template-columns: 1fr 80px; }
+  .notes-hdr .h-class, .notes-hdr .h-size,
+  .notes-hdr .h-date { display: none; }
+}
+.note-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 90px 90px 80px;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  transition: background 0.15s; cursor: default;
+}
+.note-row:last-child { border-bottom: none; }
+.note-row:hover { background: var(--surface2); }
+@media (max-width: 640px) {
+  .note-row { grid-template-columns: 1fr auto; gap: 0.5rem; }
+  .note-row .n-class, .note-row .n-size, .note-row .n-date { display: none; }
+}
+.note-title-col { display: flex; align-items: center; gap: 0.75rem; }
+.n-icon {
+  width: 30px; height: 30px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; flex-shrink: 0;
+}
+.n-name { font-size: 0.875rem; font-weight: 500; }
+.n-sub { font-size: 0.72rem; color: var(--text2); margin-top: 1px; }
+.badge {
+  display: inline-block; font-size: 0.65rem; font-weight: 700;
+  padding: 0.18rem 0.5rem; border-radius: 4px; letter-spacing: 0.5px;
+}
+.badge.xi { background: rgba(91,140,255,0.12); color: var(--accent); }
+.badge.xii { background: rgba(61,232,176,0.1); color: var(--accent2); }
+.n-size, .n-date { font-size: 0.78rem; color: var(--text2); }
+
+/* UPLOAD */
+.upload-zone {
+  border: 2px dashed var(--border2);
+  border-radius: 12px; padding: clamp(2rem, 5vw, 3rem) 2rem;
+  text-align: center; cursor: pointer;
+  transition: all 0.25s;
+  background: var(--accent-glow); margin-bottom: 1.5rem;
+}
+.upload-zone:hover, .upload-zone.drag { border-color: var(--accent); background: var(--accent-glow); }
+.uz-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+.upload-zone h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+.upload-zone p { font-size: 0.8rem; color: var(--text2); margin-bottom: 1rem; }
+.formats { display: flex; justify-content: center; gap: 0.4rem; flex-wrap: wrap; }
+.fmt {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.8px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text2); padding: 0.18rem 0.55rem; border-radius: 4px;
+}
+
+.upload-form {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  display: none; flex-direction: column; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.upload-form.open { display: flex; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; color: var(--text2); text-transform: uppercase; }
+.form-input {
+  background: var(--bg2); border: 1px solid var(--border2);
+  color: var(--text); padding: 0.55rem 0.85rem;
+  border-radius: 8px; font-size: 0.875rem;
+  font-family: 'Inter', sans-serif; outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--accent); }
+.progress-bar { width: 100%; height: 3px; background: var(--border); border-radius: 100px; overflow: hidden; display: none; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 100px; transition: width 0.3s; }
+.progress-bar.open { display: block; }
+
+/* VIDEOS */
+.filter-bar { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.chip {
+  font-size: 0.78rem; font-weight: 500; padding: 0.35rem 0.85rem;
+  border-radius: 100px; border: 1px solid var(--border2);
+  background: none; color: var(--text2); cursor: pointer;
+  transition: all 0.2s; font-family: 'Inter', sans-serif; white-space: nowrap;
+}
+.chip:hover { color: var(--text); border-color: var(--text2); }
+.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.video-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s; cursor: pointer;
+}
+.video-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.v-thumb {
+  position: relative; aspect-ratio: 16/9;
+  background: var(--surface2); overflow: hidden;
+}
+.v-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+.play-btn {
+  position: absolute; width: 44px; height: 44px;
+  background: rgba(0,0,0,0.65); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  transition: all 0.2s;
+}
+.video-card:hover .play-btn { background: var(--accent); border-color: var(--accent); }
+.play-btn svg { fill: white; width: 16px; height: 16px; margin-left: 3px; }
+.v-info { padding: 0.9rem 1rem; }
+.v-meta { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; }
+.v-title { font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--text); margin-bottom: 0.2rem; }
+.v-sub { font-size: 0.72rem; color: var(--text2); }
+
+.add-vid-form {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  display: none; margin-bottom: 1.5rem;
+}
+.add-vid-form.open { display: block; }
+.add-vid-form h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+.url-row { display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.url-row .form-input { flex: 1; min-width: 200px; }
+
+/* SYLLABUS CHECKLIST */
+.syllabus-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.syl-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.syl-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 1.1rem; cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.syl-header:hover { background: var(--surface2); }
+.syl-title-row { display: flex; align-items: center; gap: 0.6rem; }
+.syl-icon { font-size: 1.1rem; }
+.syl-name { font-size: 0.875rem; font-weight: 600; }
+.syl-cls-badge {
+  font-size: 0.62rem; font-weight: 700;
+  padding: 0.15rem 0.45rem; border-radius: 4px;
+}
+.syl-progress-text { font-size: 0.72rem; color: var(--text2); }
+.syl-body { padding: 0.75rem; }
+.syl-progress-bar {
+  width: 100%; height: 4px; background: var(--border);
+  border-radius: 100px; overflow: hidden; margin-bottom: 0.75rem;
+}
+.syl-progress-fill {
+  height: 100%; background: var(--accent2);
+  border-radius: 100px; transition: width 0.4s ease;
+}
+.chapter-list { display: flex; flex-direction: column; gap: 0.3rem; }
+.chapter-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.45rem 0.5rem; border-radius: 7px;
+  cursor: pointer; transition: background 0.15s;
+}
+.chapter-item:hover { background: var(--surface2); }
+.chapter-item input[type="checkbox"] { display: none; }
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s; background: transparent;
+}
+.chapter-item.done .check-box {
+  background: var(--accent2); border-color: var(--accent2);
+}
+.check-box svg { width: 10px; height: 10px; stroke: white; fill: none; stroke-width: 2.5; opacity: 0; transition: opacity 0.15s; }
+.chapter-item.done .check-box svg { opacity: 1; }
+.ch-name { font-size: 0.82rem; color: var(--text2); flex: 1; line-height: 1.35; transition: color 0.2s; }
+.chapter-item.done .ch-name { color: var(--text3); text-decoration: line-through; }
+
+/* EMPTY */
+.empty { text-align: center; padding: 2.5rem 1rem; color: var(--text2); }
+.empty .e-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+.empty p { font-size: 0.85rem; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: clamp(1rem, 3vw, 2rem); right: clamp(1rem, 3vw, 2rem);
+  background: var(--surface); border: 1px solid var(--accent);
+  color: var(--text); padding: 0.75rem 1.1rem;
+  border-radius: 10px; font-size: 0.85rem; font-weight: 500;
+  z-index: 999; display: flex; align-items: center; gap: 0.5rem;
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none; max-width: calc(100vw - 2rem);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+@media (max-width: 600px) { .toast { bottom: 5rem; } }
+
+/* FOOTER */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.78rem; color: var(--text3);
+}
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">VR<span>Dunia</span></a>
+  <div class="nav-mid">
+    <button class="nav-tab active" onclick="showTab('notes',this)">Notes</button>
+    <button class="nav-tab" onclick="showTab('videos',this)">Videos</button>
+    <button class="nav-tab" onclick="showTab('syllabus',this)">Syllabus</button>
+    <button class="nav-tab" onclick="showTab('upload',this)">Upload</button>
+  </div>
+  <div class="nav-right">
+    <span class="theme-label" id="theme-lbl">Light</span>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+    <button class="btn btn-primary btn-sm" onclick="showTab('upload', document.querySelector('.nav-tab:nth-child(4)'))">+ Upload</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇮🇳 CBSE Class XI &amp; XII</div>
+  <h1>Your Science<br>Hub on <em>VR Dunia</em></h1>
+  <p class="hero-sub">Physics, Chemistry, Biology &amp; Maths — notes, video links, and a full CBSE syllabus tracker. All in one place.</p>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num" id="s-notes">0</span><span class="stat-label">Notes</span></div>
+    <div class="stat"><span class="stat-num" id="s-videos">0</span><span class="stat-label">Videos</span></div>
+    <div class="stat"><span class="stat-num" id="s-done">0%</span><span class="stat-label">Syllabus Done</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Subjects</span></div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- SUBJECT OVERVIEW -->
+  <div class="sec-hdr"><span class="sec-label">Subjects</span><div class="sec-line"></div></div>
+  <div class="subject-grid" style="margin-bottom:2.5rem">
+    <div class="subject-card physics" onclick="goSubject('Physics')">
+      <div class="s-icon">⚡</div>
+      <h3>Physics</h3>
+      <p>Mechanics, Optics, Electrostatics, Modern Physics</p>
+      <span class="s-count" id="sc-phy">0 notes</span>
+    </div>
+    <div class="subject-card chemistry" onclick="goSubject('Chemistry')">
+      <div class="s-icon">🧪</div>
+      <h3>Chemistry</h3>
+      <p>Organic, Inorganic, Physical Chemistry</p>
+      <span class="s-count" style="background:rgba(61,232,176,0.1);color:var(--accent2)" id="sc-che">0 notes</span>
+    </div>
+    <div class="subject-card biology" onclick="goSubject('Biology')">
+      <div class="s-icon">🧬</div>
+      <h3>Biology</h3>
+      <p>Cell Biology, Genetics, Ecology, Physiology</p>
+      <span class="s-count" style="background:rgba(255,107,138,0.1);color:var(--accent3)" id="sc-bio">0 notes</span>
+    </div>
+    <div class="subject-card math" onclick="goSubject('Mathematics')">
+      <div class="s-icon">∑</div>
+      <h3>Mathematics</h3>
+      <p>Calculus, Algebra, Coordinate Geometry</p>
+      <span class="s-count" style="background:rgba(245,197,24,0.1);color:var(--accent4)" id="sc-mat">0 notes</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('notes',this)" id="tb-notes">📄 Notes</button>
+    <button class="tab-btn" onclick="showTab('videos',this)" id="tb-videos">▶ Videos</button>
+    <button class="tab-btn" onclick="showTab('syllabus',this)" id="tb-syllabus">✅ Syllabus</button>
+    <button class="tab-btn" onclick="showTab('upload',this)" id="tb-upload">⬆ Upload</button>
+  </div>
+
+  <!-- NOTES PANEL -->
+  <div class="tab-panel active" id="panel-notes">
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="s-icon-pos">🔍</span>
+        <input class="search-input" type="text" placeholder="Search notes…" id="n-search" oninput="renderNotes()">
+      </div>
+      <select class="form-select" id="n-cls" onchange="renderNotes()">
+        <option value="">All Classes</option>
+        <option>XI</option><option>XII</option>
+      </select>
+      <select class="form-select" id="n-subj" onchange="renderNotes()">
+        <option value="">All Subjects</option>
+        <option>Physics</option><option>Chemistry</option>
+        <option>Biology</option><option>Mathematics</option>
+      </select>
+    </div>
+    <div class="notes-wrap">
+      <div class="notes-hdr">
+        <span>File</span>
+        <span class="h-class">Class</span>
+        <span class="h-size">Size</span>
+        <span class="h-date">Date</span>
+        <span></span>
+      </div>
+      <div id="notes-list"></div>
+    </div>
+    <div class="empty" id="n-empty" style="display:none">
+      <div class="e-icon">📂</div>
+      <p>No notes yet. Head to Upload to add your first one!</p>
+    </div>
+  </div>
+
+  <!-- VIDEOS PANEL -->
+  <div class="tab-panel" id="panel-videos">
+    <button class="btn btn-primary" style="margin-bottom:1.2rem" onclick="toggleVidForm()">+ Add YouTube Link</button>
+    <div class="add-vid-form" id="add-vid-form">
+      <h3>Add YouTube Video</h3>
+      <div class="url-row">
+        <input class="form-input" id="yt-url" type="url" placeholder="https://youtube.com/watch?v=...">
+        <button class="btn btn-primary" onclick="addVideo()">Save</button>
+        <button class="btn btn-ghost" onclick="toggleVidForm()">Cancel</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input class="form-input" id="yt-title" placeholder="Video title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="yt-subj">
+            <option>Physics</option><option>Chemistry</option>
+            <option>Biology</option><option>Mathematics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Class</label>
+          <select class="form-select" id="yt-cls">
+            <option>XI</option><option>XII</option><option>Both</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Topic / Chapter</label>
+          <input class="form-input" id="yt-topic" placeholder="e.g. Laws of Motion">
+        </div>
+      </div>
+    </div>
+    <div class="filter-bar" id="vid-filter">
+      <button class="chip active" onclick="filterVids(this,'All')">All</button>
+      <button class="chip" onclick="filterVids(this,'Physics')">Physics</button>
+      <button class="chip" onclick="filterVids(this,'Chemistry')">Chemistry</button>
+      <button class="chip" onclick="filterVids(this,'Biology')">Biology</button>
+      <button class="chip" onclick="filterVids(this,'Mathematics')">Mathematics</button>
+    </div>
+    <div class="video-grid" id="vid-grid"></div>
+    <div class="empty" id="v-empty" style="display:none">
+      <div class="e-icon">🎬</div>
+      <p>No videos yet. Click "+ Add YouTube Link" to add resources!</p>
+    </div>
+  </div>
+
+  <!-- SYLLABUS PANEL -->
+  <div class="tab-panel" id="panel-syllabus">
+    <div class="sec-hdr"><span class="sec-label">CBSE Syllabus Tracker</span><div class="sec-line"></div></div>
+    <p style="font-size:0.82rem;color:var(--text2);margin-bottom:1.5rem;line-height:1.6">Check off chapters as you complete them. Progress is saved automatically.</p>
+    <div class="filter-bar" style="margin-bottom:1.5rem">
+      <button class="chip active" onclick="filterSyl(this,'All')">All</button>
+      <button class="chip" onclick="filterSyl(this,'XI')">Class XI</button>
+      <button class="chip" onclick="filterSyl(this,'XII')">Class XII</button>
+      <button class="chip" onclick="filterSyl(this,'Physics')">Physics</button>
+      <button class="chip" onclick="filterSyl(this,'Chemistry')">Chemistry</button>
+      <button class="chip" onclick="filterSyl(this,'Biology')">Biology</button>
+      <button class="chip" onclick="filterSyl(this,'Mathematics')">Mathematics</button>
+    </div>
+    <div class="syllabus-container" id="syl-container"></div>
+  </div>
+
+  <!-- UPLOAD PANEL -->
+  <div class="tab-panel" id="panel-upload">
+    <div class="upload-zone" id="upload-zone"
+      onclick="document.getElementById('file-in').click()"
+      ondrop="onDrop(event)" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)">
+      <div class="uz-icon">☁️</div>
+      <h3>Drop notes here, or tap to browse</h3>
+      <p>PDF, Word, PowerPoint, images, text files — all supported</p>
+      <div class="formats">
+        <span class="fmt">PDF</span><span class="fmt">DOCX</span>
+        <span class="fmt">PPTX</span><span class="fmt">JPG</span>
+        <span class="fmt">PNG</span><span class="fmt">TXT</span>
+      </div>
+    </div>
+    <input type="file" id="file-in" style="display:none" multiple
+      accept=".pdf,.doc,.docx,.pptx,.jpg,.jpeg,.png,.txt"
+      onchange="onFileSelect(event)">
+
+    <div class="upload-form" id="up-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input class="form-input" id="up-title" placeholder="e.g. Thermodynamics Notes">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="up-subj">
+            <option>Physics</option><option>Chemistry</option>
+            <option>Biology</option><option>Mathematics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Class</label>
+          <select class="form-select" id="up-cls"><option>XI</option><option>XII</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chapter</label>
+          <input class="form-input" id="up-chap" placeholder="Chapter name">
+        </div>
+      </div>
+      <div id="file-preview" style="font-size:0.8rem;color:var(--text2)"></div>
+      <div class="progress-bar" id="prog-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="saveNote()">Save Note</button>
+        <button class="btn btn-ghost" onclick="cancelUp()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="sec-hdr" style="margin-top:2.5rem">
+      <span class="sec-label">Popular CBSE Topics</span><div class="sec-line"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
+      <span class="badge xi">Newton's Laws · XI</span>
+      <span class="badge xii">Electrostatics · XII</span>
+      <span class="badge xi">Thermodynamics · XI</span>
+      <span class="badge xii">Ray Optics · XII</span>
+      <span class="badge xi">Work & Energy · XI</span>
+      <span class="badge xii">EM Induction · XII</span>
+      <span class="badge xi">Chemical Bonding · XI</span>
+      <span class="badge xii">Organic Chem · XII</span>
+      <span class="badge xi">Cell Biology · XI</span>
+      <span class="badge xii">Genetics · XII</span>
+      <span class="badge xi">Algebra · XI</span>
+      <span class="badge xii">Calculus · XII</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <a href="https://vrdunia.com">vrdunia.com</a> — CBSE Class XI &amp; XII Study Hub · Built with ❤️ for students</p>
+</footer>
+
+<div class="toast" id="toast">✓ <span id="toast-msg"></span></div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav-bar">
+  <button class="mob-btn active" id="mob-notes" onclick="showTab('notes',this,true)"><span class="icon">📄</span>Notes</button>
+  <button class="mob-btn" id="mob-videos" onclick="showTab('videos',this,true)"><span class="icon">▶</span>Videos</button>
+  <button class="mob-btn" id="mob-syllabus" onclick="showTab('syllabus',this,true)"><span class="icon">✅</span>Syllabus</button>
+  <button class="mob-btn" id="mob-upload" onclick="showTab('upload',this,true)"><span class="icon">⬆</span>Upload</button>
+</nav>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────
+let notes = JSON.parse(localStorage.getItem('vrd_notes') || '[]');
+let videos = JSON.parse(localStorage.getItem('vrd_videos') || '[]');
+let done = JSON.parse(localStorage.getItem('vrd_done') || '{}');
+let pendingFile = null;
+let vidFilter = 'All';
+let sylFilter = 'All';
+let subjFilter = null;
+
+// ─── SYLLABUS DATA ───────────────────────────────────────────────
+const syllabus = [
+  { id:'phy11', subject:'Physics', cls:'XI', icon:'⚡', color:'var(--accent)',
+    chapters:['Physical World & Measurement','Kinematics','Laws of Motion','Work, Energy & Power','Motion of System of Particles','Gravitation','Properties of Bulk Matter','Thermodynamics','Kinetic Theory of Gases','Oscillations & Waves'] },
+  { id:'phy12', subject:'Physics', cls:'XII', icon:'⚡', color:'var(--accent)',
+    chapters:['Electric Charges & Fields','Electrostatic Potential','Current Electricity','Moving Charges & Magnetism','Magnetism & Matter','Electromagnetic Induction','Alternating Current','EM Waves','Ray Optics','Wave Optics','Dual Nature of Radiation','Atoms','Nuclei','Semiconductor Devices'] },
+  { id:'che11', subject:'Chemistry', cls:'XI', icon:'🧪', color:'var(--accent2)',
+    chapters:['Some Basic Concepts','Structure of Atom','Periodic Table','Chemical Bonding','States of Matter','Thermodynamics','Equilibrium','Redox Reactions','Hydrogen','s-Block Elements','p-Block Elements','Organic Chemistry Basics','Hydrocarbons','Environmental Chemistry'] },
+  { id:'che12', subject:'Chemistry', cls:'XII', icon:'🧪', color:'var(--accent2)',
+    chapters:['Solid State','Solutions','Electrochemistry','Chemical Kinetics','Surface Chemistry','Isolation of Elements','p-Block Elements','d & f Block Elements','Coordination Compounds','Haloalkanes & Haloarenes','Alcohols, Phenols, Ethers','Aldehydes, Ketones','Amines','Biomolecules','Polymers','Chemistry in Everyday Life'] },
+  { id:'bio11', subject:'Biology', cls:'XI', icon:'🧬', color:'var(--accent3)',
+    chapters:['The Living World','Biological Classification','Plant Kingdom','Animal Kingdom','Morphology of Flowering Plants','Anatomy of Flowering Plants','Structural Organisation in Animals','Cell: The Unit of Life','Biomolecules','Cell Cycle & Division','Transport in Plants','Mineral Nutrition','Photosynthesis','Respiration in Plants','Plant Growth & Development','Digestion & Absorption','Breathing & Exchange','Body Fluids & Circulation','Excretory Products','Locomotion & Movement','Neural Control','Chemical Coordination'] },
+  { id:'bio12', subject:'Biology', cls:'XII', icon:'🧬', color:'var(--accent3)',
+    chapters:['Reproduction in Organisms','Sexual Reproduction in Plants','Human Reproduction','Reproductive Health','Principles of Inheritance','Molecular Basis of Inheritance','Evolution','Human Health & Disease','Microbes in Human Welfare','Biotechnology — Principles','Biotechnology — Applications','Organisms & Populations','Ecosystem','Biodiversity','Environmental Issues'] },
+  { id:'mat11', subject:'Mathematics', cls:'XI', icon:'∑', color:'var(--accent4)',
+    chapters:['Sets','Relations & Functions','Trigonometric Functions','Principle of Mathematical Induction','Complex Numbers','Linear Inequalities','Permutations & Combinations','Binomial Theorem','Sequences & Series','Straight Lines','Conic Sections','3D Geometry Intro','Limits & Derivatives','Mathematical Reasoning','Statistics','Probability'] },
+  { id:'mat12', subject:'Mathematics', cls:'XII', icon:'∑', color:'var(--accent4)',
+    chapters:['Relations & Functions','Inverse Trigonometric Functions','Matrices','Determinants','Continuity & Differentiability','Applications of Derivatives','Integrals','Applications of Integrals','Differential Equations','Vector Algebra','3D Geometry','Linear Programming','Probability'] }
+];
+
+// ─── SAVE ────────────────────────────────────────────────────────
+function save() {
+  localStorage.setItem('vrd_notes', JSON.stringify(notes));
+  localStorage.setItem('vrd_videos', JSON.stringify(videos));
+  updateStats();
+}
+function saveDone() {
+  localStorage.setItem('vrd_done', JSON.stringify(done));
+  updateStats();
+  renderSyllabus();
+}
+
+// ─── STATS ───────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('s-notes').textContent = notes.length;
+  document.getElementById('s-videos').textContent = videos.length;
+
+  // subject counts
+  ['Physics','Chemistry','Biology','Mathematics'].forEach(s => {
+    const id = { Physics:'sc-phy', Chemistry:'sc-che', Biology:'sc-bio', Mathematics:'sc-mat' }[s];
+    const n = notes.filter(x => x.subject === s).length;
+    document.getElementById(id).textContent = n + ' note' + (n !== 1 ? 's' : '');
+  });
+
+  // syllabus done %
+  const total = syllabus.reduce((a, g) => a + g.chapters.length, 0);
+  const doneCount = Object.values(done).filter(Boolean).length;
+  document.getElementById('s-done').textContent = Math.round(doneCount / total * 100) + '%';
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────
+function showTab(tab, el, isMob) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('active'));
+
+  document.getElementById('panel-' + tab).classList.add('active');
+  const tb = document.getElementById('tb-' + tab);
+  if (tb) tb.classList.add('active');
+  const mb = document.getElementById('mob-' + tab);
+  if (mb) mb.classList.add('active');
+  if (el) el.classList.add('active');
+
+  if (tab === 'notes') renderNotes();
+  if (tab === 'videos') renderVideos();
+  if (tab === 'syllabus') renderSyllabus();
+}
+
+function goSubject(s) {
+  subjFilter = s;
+  document.getElementById('n-subj').value = s;
+  showTab('notes');
+}
+
+// ─── NOTES ───────────────────────────────────────────────────────
+function renderNotes() {
+  const list = document.getElementById('notes-list');
+  const empty = document.getElementById('n-empty');
+  const q = document.getElementById('n-search').value.toLowerCase();
+  const cls = document.getElementById('n-cls').value;
+  const subj = document.getElementById('n-subj').value;
+
+  const filtered = notes.filter(n => {
+    const ms = !q || n.title.toLowerCase().includes(q) || n.chapter.toLowerCase().includes(q) || n.subject.toLowerCase().includes(q);
+    const mc = !cls || n.cls === cls;
+    const mj = !subj || n.subject === subj;
+    return ms && mc && mj;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = ''; empty.style.display = 'block'; return;
+  }
+  empty.style.display = 'none';
+  const typeIcon = { pdf:'📄', doc:'📝', img:'🖼' };
+  const typeBg = { pdf:'rgba(255,107,138,0.12)', doc:'rgba(91,140,255,0.12)', img:'rgba(245,197,24,0.12)' };
+
+  list.innerHTML = filtered.map(n => `
+    <div class="note-row">
+      <div class="note-title-col">
+        <div class="n-icon" style="background:${typeBg[n.type]}">${typeIcon[n.type]}</div>
+        <div>
+          <div class="n-name">${n.title}</div>
+          <div class="n-sub">${n.subject} · ${n.chapter}</div>
+        </div>
+      </div>
+      <span class="n-class badge ${n.cls.toLowerCase()}">${n.cls}</span>
+      <span class="n-size">${n.size}</span>
+      <span class="n-date">${n.date}</span>
+      <button class="btn btn-ghost btn-sm" onclick="toast('Download coming soon!')">↓</button>
+    </div>
+  `).join('');
+}
+
+// ─── FILE UPLOAD ─────────────────────────────────────────────────
+function onFileSelect(e) { const f = e.target.files[0]; if (f) prepareUp(f); }
+function onDrop(e) { e.preventDefault(); onDragLeave(); const f = e.dataTransfer.files[0]; if (f) prepareUp(f); }
+function onDragOver(e) { e.preventDefault(); document.getElementById('upload-zone').classList.add('drag'); }
+function onDragLeave() { document.getElementById('upload-zone').classList.remove('drag'); }
+
+function prepareUp(file) {
+  pendingFile = file;
+  document.getElementById('up-form').classList.add('open');
+  document.getElementById('up-title').value = file.name.replace(/\.[^.]+$/, '');
+  document.getElementById('file-preview').textContent = '📎 ' + file.name + ' · ' + (file.size/1024).toFixed(1) + ' KB';
+  showTab('upload');
+}
+
+function saveNote() {
+  const title = document.getElementById('up-title').value.trim();
+  const subj = document.getElementById('up-subj').value;
+  const cls = document.getElementById('up-cls').value;
+  const chap = document.getElementById('up-chap').value.trim() || 'General';
+  if (!title) { toast('Please enter a title'); return; }
+
+  const ext = pendingFile ? pendingFile.name.split('.').pop().toLowerCase() : 'pdf';
+  const size = pendingFile ? (pendingFile.size/1024).toFixed(0) + ' KB' : '—';
+  const type = ['jpg','jpeg','png','gif'].includes(ext) ? 'img' : ext === 'pdf' ? 'pdf' : 'doc';
+
+  const bar = document.getElementById('prog-bar');
+  const fill = document.getElementById('prog-fill');
+  bar.classList.add('open'); let p = 0;
+  const iv = setInterval(() => {
+    p += 15 + Math.random() * 25; if (p > 100) p = 100;
+    fill.style.width = p + '%';
+    if (p >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        bar.classList.remove('open'); fill.style.width = '0%';
+        notes.unshift({ id: Date.now(), title, subject: subj, cls, chapter: chap, type, size,
+          date: new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'2-digit'}) });
+        save(); cancelUp(); showTab('notes'); renderNotes();
+        toast('"' + title + '" saved!');
+      }, 300);
+    }
+  }, 120);
+}
+
+function cancelUp() {
+  pendingFile = null;
+  document.getElementById('up-form').classList.remove('open');
+  document.getElementById('file-preview').textContent = '';
+  document.getElementById('up-title').value = '';
+  document.getElementById('up-chap').value = '';
+  document.getElementById('file-in').value = '';
+}
+
+// ─── VIDEOS ──────────────────────────────────────────────────────
+function toggleVidForm() { document.getElementById('add-vid-form').classList.toggle('open'); }
+
+function ytId(url) {
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function addVideo() {
+  const url = document.getElementById('yt-url').value.trim();
+  const title = document.getElementById('yt-title').value.trim() || 'Untitled Video';
+  const subj = document.getElementById('yt-subj').value;
+  const cls = document.getElementById('yt-cls').value;
+  const topic = document.getElementById('yt-topic').value.trim();
+  if (!url) { toast('Please enter a YouTube URL'); return; }
+  const id = ytId(url);
+  if (!id) { toast('Invalid YouTube URL'); return; }
+  videos.unshift({ id: Date.now(), url, ytId: id, title, subject: subj, cls, topic });
+  save(); renderVideos();
+  document.getElementById('yt-url').value = '';
+  document.getElementById('yt-title').value = '';
+  document.getElementById('yt-topic').value = '';
+  document.getElementById('add-vid-form').classList.remove('open');
+  toast('"' + title + '" added!');
+}
+
+function filterVids(el, f) {
+  document.querySelectorAll('#vid-filter .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active'); vidFilter = f; renderVideos();
+}
+
+function renderVideos() {
+  const grid = document.getElementById('vid-grid');
+  const empty = document.getElementById('v-empty');
+  const filtered = videos.filter(v => vidFilter === 'All' || v.subject === vidFilter);
+  if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = filtered.map(v => {
+    const cb = v.cls === 'Both'
+      ? `<span class="badge xi">XI</span><span class="badge xii">XII</span>`
+      : `<span class="badge ${v.cls.toLowerCase()}">${v.cls}</span>`;
+    return `
+      <div class="video-card" onclick="window.open('${v.url}','_blank')">
+        <div class="v-thumb">
+          <img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="${v.title}" loading="lazy">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <div class="v-info">
+          <div class="v-meta">${cb}<span style="font-size:0.7rem;color:var(--text2)">${v.subject}${v.topic?' · '+v.topic:''}</span></div>
+          <div class="v-title">${v.title}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ─── SYLLABUS ────────────────────────────────────────────────────
+function filterSyl(el, f) {
+  document.querySelectorAll('#panel-syllabus .filter-bar .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active'); sylFilter = f; renderSyllabus();
+}
+
+function renderSyllabus() {
+  const con = document.getElementById('syl-container');
+  const filtered = syllabus.filter(g => {
+    if (sylFilter === 'All') return true;
+    if (sylFilter === 'XI' || sylFilter === 'XII') return g.cls === sylFilter;
+    return g.subject === sylFilter;
+  });
+
+  con.innerHTML = filtered.map(g => {
+    const total = g.chapters.length;
+    const doneCount = g.chapters.filter((_, i) => done[g.id + '_' + i]).length;
+    const pct = Math.round(doneCount / total * 100);
+    const clsBadge = `<span class="syl-cls-badge badge ${g.cls.toLowerCase()}">${g.cls}</span>`;
+    const chapters = g.chapters.map((ch, i) => {
+      const key = g.id + '_' + i;
+      const isDone = done[key] ? 'done' : '';
+      return `<div class="chapter-item ${isDone}" onclick="toggleChapter('${key}',this)">
+        <div class="check-box"><svg viewBox="0 0 12 10"><polyline points="1,5 4,9 11,1"/></svg></div>
+        <span class="ch-name">${ch}</span>
+      </div>`;
+    }).join('');
+
+    return `<div class="syl-card">
+      <div class="syl-header" onclick="toggleCard(this)">
+        <div class="syl-title-row">
+          <span class="syl-icon">${g.icon}</span>
+          <span class="syl-name">${g.subject}</span>
+          ${clsBadge}
+        </div>
+        <span class="syl-progress-text">${doneCount}/${total} · ${pct}%</span>
+      </div>
+      <div class="syl-body">
+        <div class="syl-progress-bar"><div class="syl-progress-fill" style="width:${pct}%"></div></div>
+        <div class="chapter-list">${chapters}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleChapter(key, el) {
+  done[key] = !done[key];
+  el.classList.toggle('done', done[key]);
+  saveDone();
+  // update card header progress
+  const card = el.closest('.syl-card');
+  if (card) {
+    const all = card.querySelectorAll('.chapter-item');
+    const doneN = card.querySelectorAll('.chapter-item.done').length;
+    const total = all.length;
+    const pct = Math.round(doneN / total * 100);
+    card.querySelector('.syl-progress-text').textContent = doneN + '/' + total + ' · ' + pct + '%';
+    card.querySelector('.syl-progress-fill').style.width = pct + '%';
+  }
+  updateStats();
+}
+
+function toggleCard(hdr) {
+  const body = hdr.nextElementSibling;
+  body.style.display = body.style.display === 'none' ? 'block' : 'none';
+}
+
+// ─── THEME ───────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-lbl').textContent = isDark ? 'Dark' : 'Light';
+  localStorage.setItem('vrd_theme', isDark ? 'light' : 'dark');
+}
+(function() {
+  const t = localStorage.getItem('vrd_theme');
+  if (t) {
+    document.documentElement.setAttribute('data-theme', t);
+    const lbl = document.getElementById('theme-lbl');
+    if (lbl) lbl.textContent = t === 'dark' ? 'Light' : 'Dark';
+  }
+})();
+
+// ─── TOAST ───────────────────────────────────────────────────────
+function toast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+updateStats();
+renderNotes();
+renderVideos();
+renderSyllabus();
+</script>
+</body>
+</html>
